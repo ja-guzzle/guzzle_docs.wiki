@@ -1,0 +1,3 @@
+Guzzle is series of Data integration  and Data warehouse frameworks more for Big Data platform to start with but to be extended to traditional DWH and RDBMS, extracts in the BI tools like Tableau, Qlik,  and OLAP solutions like Analytical Services, Essbase. 
+
+Some of these frameworks have existed in JA for both big data and Oracle platforms. The plan is to rebuild this framework factoring in the learning and experiences from past implementation, new technologies and open source projects which complement. 
