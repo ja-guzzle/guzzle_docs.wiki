@@ -1,7 +1,7 @@
 ## Table of Contents
 * **[Background](#background)**
 * **[Data-ops in Action](#data-ops-in-action)**
-* **[Versioing](#versioing)**
+* **[Versioning](#versioning)**
 * **[Integrating Guzzle with Github](#integrating-guzzle-with-github)**
 * **[Registering the OAuth application in Github ](#registering-the-oauth-application-in-github-)**
 * **[Creating the repository](#creating-the-repository)**
@@ -20,12 +20,12 @@
 ### Data-ops in Action
 ![image](https://guzzledevops.blob.core.windows.net/github/d12e694d75bd885dd2cd4e030959418c.png)
 
-### Versioing
+### Versioning
 1. Versioning of job definition is the most important element of Innovation pipeline
 ![image](https://guzzledevops.blob.core.windows.net/github/dac096db26236e5e9bd6ca665857581e.png)
 1. Guzzle builds in a native support for Git to enable wide range of git-flows which organization may desire
 1. Considering all the job definitions in Guzzle are captured as plain transparent yml files, this can easily be versioned, reviewed and merged if there are concurrent development
-
+1. Like application software development even for data engineering job configs, Git integration should only be ENABLED in the non-production environment. The purpose is to let developer make the config in separate feature or release branches , test them and push to final master branch and subsequent environment like production.  
 
 
 ## Integrating Guzzle with Github
@@ -69,7 +69,7 @@ Redirect URL: https://guzzlemp4.southeastasia.cloudapp.azure.com:8082/integratio
 ![image](https://guzzledevops.blob.core.windows.net/github/3a7ee8b51298705812426c016f98ca5a.png)
 1. Also Guzzle will commit all the existing configs into the github repository  and you should see following folders showing up in the repo. Do take note that Guzzle will only clone the files in $GUZZLE_HOME/confg/default configs (which does not include spark and phsyical end points):
 ![image](https://guzzledevops.blob.core.windows.net/github/a93ec235e5f40b17791c8c39b8d537b4.png)
-1. When working on Guzzle user has choice to work on Default mode (all configs are saved in GUZZLE_HOME/home/default or Git mode. When in Git mode every config changes that is done in Guzzle will end up getting commited to git repo cloned locally (a local clone is done on guzzle vm for every user session) and then pushed to server
+1. When working on Guzzle once GIT is enabled, user will will be able to view the configs in Default mode but all edits will be enforced via Git mode. This enforces all configs get versioned. When in Git mode every config changes that is done in Guzzle will end up getting commited to git repo cloned locally (a local clone is done on guzzle vm for every user session) and then pushed to server (Github)
 ![image](https://guzzledevops.blob.core.windows.net/github/86ea6b7493cf81b0427efb56e2bf588d.png)
 
 ## Versioning in Guzzle
@@ -138,7 +138,11 @@ This brings users to github allows user to review the commits and submit pull re
 ![image](https://guzzledevops.blob.core.windows.net/github/4293e7875bd7e64e8d38d5ce4cbb6c63.png)
 
 ## Create release package from Github
-WIP: You can create the release package for hotfix or develop branch using following:
+1. Release package can be created by using Github to download delta config changes between current master branch and develop branch in
+1. The zip folder can then be promoted to production (or next higher environment) and unzipped inside $GUZZLE_HOME/conf/default
+1. While the migration steps above will move any datastore defined in non-prod to prod, the connection information of same will have to be configured manually in production environment.
+1. Like connection information as stated in above point, also computes configurations in guzzle are assumed to independent between prod and non-prod and and hence they have to be defined manually 
+
 
 
 
